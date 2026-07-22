@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17342f" />
+    <meta
+      name="description"
+      content="记得是一款关系记忆产品，把交流复盘整理成可确认的人物记忆、互动时间线和有依据的跟进建议。"
+    />
+    <title>记得｜关系记忆</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17342f;
+        --ink-soft: #58706a;
+        --paper: #f5f1e8;
+        --paper-deep: #ebe5d8;
+        --card: rgba(255, 253, 248, 0.86);
+        --line: rgba(23, 52, 47, 0.14);
+        --accent: #b85f45;
+        --accent-soft: #f0d9d0;
+        --green-soft: #dfe9df;
+        --shadow: 0 24px 70px rgba(42, 54, 46, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 92% 4%, rgba(184, 95, 69, 0.11), transparent 26rem),
+          radial-gradient(circle at 3% 30%, rgba(91, 126, 111, 0.12), transparent 28rem),
+          var(--paper);
+        font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid rgba(23, 52, 47, 0.08);
+        background: rgba(245, 241, 232, 0.84);
+        backdrop-filter: blur(16px);
+      }
+
+      .header-inner {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fffdf8;
+        background: var(--ink);
+        font-size: 17px;
+      }
+
+      nav {
+        display: flex;
+        gap: 28px;
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: 88px 0 52px;
+      }
+
+      .hero-copy {
+        max-width: 820px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 20px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 1px;
+        content: "";
+        background: currentColor;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+
+      h1 {
+        max-width: 920px;
+        margin-bottom: 24px;
+        font-size: clamp(46px, 7.2vw, 86px);
+        line-height: 1.08;
+      }
+
+      .hero-lead {
+        max-width: 700px;
+        margin-bottom: 30px;
+        color: var(--ink-soft);
+        font-size: clamp(17px, 2vw, 21px);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 10px 19px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        color: #fffaf3;
+        border-color: var(--accent);
+        background: var(--accent);
+        box-shadow: 0 12px 28px rgba(184, 95, 69, 0.2);
+      }
+
+      .button.secondary {
+        background: rgba(255, 253, 248, 0.5);
+      }
+
+      .hero-frame {
+        position: relative;
+        margin-top: 56px;
+        padding: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: rgba(255, 253, 248, 0.55);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-frame::after {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 18px;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-frame img {
+        border-radius: 18px;
+      }
+
+      .intro-strip {
+        padding: 56px 0 42px;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 70px;
+        align-items: start;
+      }
+
+      .section-label {
+        margin-bottom: 16px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      h2 {
+        margin-bottom: 22px;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1.16;
+      }
+
+      .intro-copy {
+        color: var(--ink-soft);
+        font-size: 18px;
+      }
+
+      .quote-card {
+        padding: 34px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+      }
+
+      .quote-card strong {
+        display: block;
+        margin-bottom: 14px;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .quote-card p {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+      }
+
+      .workflow {
+        padding: 96px 0;
+      }
+
+      .section-head {
+        max-width: 690px;
+        margin-bottom: 42px;
+      }
+
+      .section-head p:last-child {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        font-size: 18px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 62px;
+      }
+
+      .step {
+        min-height: 190px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+      }
+
+      .step-number {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-family: Georgia, serif;
+        font-size: 15px;
+      }
+
+      .step h3 {
+        margin-bottom: 8px;
+        font-size: 17px;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+
+      .screens {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .screen-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: #fffdf8;
+        box-shadow: 0 18px 50px rgba(42, 54, 46, 0.09);
+      }
+
+      .screen-card img {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top left;
+      }
+
+      figcaption {
+        padding: 20px 22px 22px;
+      }
+
+      figcaption strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 16px;
+      }
+
+      figcaption span {
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+
+      .status-section {
+        padding: 96px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .status-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .status-card {
+        min-height: 280px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--card);
+      }
+
+      .status-card.active {
+        color: #f9f3e9;
+        border-color: var(--ink);
+        background: var(--ink);
+      }
+
+      .status-card .tag {
+        display: inline-block;
+        margin-bottom: 26px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .status-card.active .tag {
+        color: var(--ink);
+        background: var(--green-soft);
+      }
+
+      .status-card h3 {
+        margin-bottom: 16px;
+        font-size: 22px;
+      }
+
+      .status-card ul {
+        margin: 0;
+        padding-left: 1.15em;
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+
+      .status-card.active ul {
+        color: rgba(249, 243, 233, 0.72);
+      }
+
+      .status-note {
+        margin-top: 24px;
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+
+      .closing {
+        padding: 80px 0 100px;
+      }
+
+      .closing-card {
+        padding: 64px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: end;
+        border-radius: 28px;
+        color: #fffaf3;
+        background: var(--accent);
+      }
+
+      .closing-card h2 {
+        max-width: 680px;
+        margin-bottom: 12px;
+      }
+
+      .closing-card p {
+        max-width: 620px;
+        margin-bottom: 0;
+        color: rgba(255, 250, 243, 0.8);
+      }
+
+      .closing-card .button {
+        color: #fffaf3;
+        border-color: rgba(255, 250, 243, 0.7);
+      }
+
+      footer {
+        padding: 26px 0 36px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          padding-top: 64px;
+        }
+
+        .intro-grid,
+        .closing-card {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .steps {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .status-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .status-card {
+          min-height: 0;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          width: min(100% - 28px, 1180px);
+        }
+
+        nav {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 52px;
+        }
+
+        h1 {
+          font-size: 48px;
+        }
+
+        .hero-frame {
+          margin-top: 38px;
+          padding: 7px;
+          border-radius: 18px;
+        }
+
+        .hero-frame img,
+        .hero-frame::after {
+          border-radius: 12px;
+        }
+
+        .workflow,
+        .status-section {
+          padding: 72px 0;
+        }
+
+        .steps,
+        .screens {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          min-height: 0;
+        }
+
+        .closing {
+          padding-top: 52px;
+        }
+
+        .closing-card {
+          padding: 36px 28px;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="回到页面顶部">
+          <span class="brand-mark" aria-hidden="true">记</span>
+          <span>记得 · 关系记忆</span>
+        </a>
+        <nav aria-label="页面导航">
+          <a href="#idea">产品想法</a>
+          <a href="#workflow">使用方式</a>
+          <a href="#status">开发状态</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell">
+          <div class="hero-copy">
+            <p class="eyebrow">个人产品 · 持续迭代中</p>
+            <h1>把一次交流，变成下次联系时真正用得上的记忆。</h1>
+            <p class="hero-lead">
+              “记得”帮助你在见面、通话或会议结束后快速复盘，整理人物近况、重要偏好和双方约定，让关心不只停留在“我应该记得”。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#workflow">看看它怎么工作</a>
+              <a class="button secondary" href="#status">查看开发进度</a>
+            </div>
+          </div>
+
+          <figure class="hero-frame">
+            <img
+              src="assets/product-home.png"
+              alt="记得产品首页，包含关系记忆概览、互动热力和本周联系建议"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="intro-strip" id="idea">
+        <div class="shell intro-grid">
+          <div>
+            <p class="section-label">为什么做这件事</p>
+            <h2>我们记得关系，却常常忘了关系里的细节。</h2>
+          </div>
+          <div class="quote-card">
+            <strong>“上次她最在意什么？我是不是答应过要发一份资料？”</strong>
+            <p>
+              这些信息散落在聊天记录、会议纪要和脑海里。“记得”不是为了管理更多联系人，而是帮助你更自然地记住已经认识的人，并把关心落到下一次行动里。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow" id="workflow">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-label">核心使用闭环</p>
+            <h2>说完、确认、记住，再自然地联系。</h2>
+            <p>从一段不必精心整理的复盘开始，逐步形成可以回看和纠正的人物记忆。</p>
+          </div>
+
+          <div class="steps" aria-label="产品使用步骤">
+            <article class="step">
+              <span class="step-number">一</span>
+              <h3>快速复盘</h3>
+              <p>用语音或文字，说下刚刚和谁聊了什么。</p>
+            </article>
+            <article class="step">
+              <span class="step-number">二</span>
+              <h3>智能整理</h3>
+              <p>提取人物、近况、偏好、约定和时间节点。</p>
+            </article>
+            <article class="step">
+              <span class="step-number">三</span>
+              <h3>逐项确认</h3>
+              <p>由你检查、修改和决定哪些内容值得保存。</p>
+            </article>
+            <article class="step">
+              <span class="step-number">四</span>
+              <h3>形成行动</h3>
+              <p>沉淀人物卡片与时间线，获得有理由的跟进建议。</p>
+            </article>
+          </div>
+
+          <div class="screens">
+            <figure class="screen-card">
+              <img
+                src="assets/product-capture.png"
+                alt="交流复盘页面，可通过语音或文字记录一次刚发生的交流"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>先说下来，不要求完整纪要</strong>
+                <span>人物、近况和约定在一个页面中完成输入。</span>
+              </figcaption>
+            </figure>
+            <figure class="screen-card">
+              <img
+                src="assets/product-confirm.png"
+                alt="待确认记忆页面，逐项展示人物、未来线索、偏好和原文证据"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>整理结果由自己定稿</strong>
+                <span>确认人物、内容、承诺主体和日期后再保存。</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-section" id="status">
+        <div class="shell">
+          <div class="section-head">
+            <p class="section-label">当前开发状态</p>
+            <h2>它已经能跑起来，但还没有停止长大。</h2>
+            <p>目前处于个人测试与产品验证阶段。模拟人物用于帮助理解功能，不代表真实用户验证。</p>
+          </div>
+
+          <div class="status-grid">
+            <article class="status-card active">
+              <span class="tag">已经完成</span>
+              <h3>核心闭环</h3>
+              <ul>
+                <li>语音与文字复盘</li>
+                <li>智能提取与人工确认</li>
+                <li>人物卡片与互动时间线</li>
+                <li>互动热力与跟进建议</li>
+              </ul>
+            </article>
+
+            <article class="status-card">
+              <span class="tag">正在验证</span>
+              <h3>是否真正有用</h3>
+              <ul>
+                <li>复盘是否足够轻松</li>
+                <li>整理结果是否值得保存</li>
+                <li>建议是否能促成真实联系</li>
+                <li>邀请真实目标用户试用</li>
+              </ul>
+            </article>
+
+            <article class="status-card">
+              <span class="tag">后续探索</span>
+              <h3>关系脉络与沟通辅助</h3>
+              <ul>
+                <li>基于事实回顾关系变化</li>
+                <li>联系前快速恢复交流上下文</li>
+                <li>提供有边界的沟通准备建议</li>
+                <li>继续完善桌面与移动体验</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="status-note">
+            首版暂不包含聊天记录导入、人脸识别、自动发送消息或关系图谱。
+          </p>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="shell">
+          <div class="closing-card">
+            <div>
+              <p class="section-label" style="color: #fffaf3">产品愿景</p>
+              <h2>让每一次真诚交流，都能成为下一次连接的起点。</h2>
+              <p>这是一个仍在演进中的个人产品项目。当前页面展示的是可运行原型，而不是已经定型的商业产品。</p>
+            </div>
+            <a class="button" href="#top">回到顶部</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span>记得 · 关系记忆</span>
+        <span>当前版本：零点八 · 个人测试阶段</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
